@@ -129,7 +129,7 @@ What differs from the sections above, and why:
 - **The road check is made every 10 m along the track.** Without this, a straight stretch through a park simplifies down to its two ends, both on a road, and gets routed around the block.
 - **Off-road stretches** become freehand waypoints for every track vertex in the run, thinned out again by 3 m Douglas–Peucker. The snapped points at either end are "anchors" and are never dropped.
 - **On re-match, a kept waypoint clears snapped auto points within 150 m** (one sample spacing) along the track, not 40 m. With 40 m, the sample the user had dragged away came straight back.
-- **Review items are computed live** from the current route against the track (`findTrackMismatches`, 20 m threshold), plus every freehand stretch. Fixing a place removes it from the list without any bookkeeping. "Looks right" is kept for the session only.
+- **Review items are computed live** from the current route against the track (`findTrackMismatches`, 20 m threshold), plus every freehand stretch. Fixing a place removes it from the list without any bookkeeping. "Looks right" is stored with the track in IndexedDB, so it survives a reload; a mark whose place is gone (fixed, or moved by a new route) is dropped.
 - **Change detection compares section lengths** (more than 5 m and more than 3 % counts as changed). Until the user confirms with "Keep the new route" (or edits the route), the URL keeps the saved version.
 - **A saved link whose roads are not loaded** shows a stand-in straight line and a prompt to load the roads along it. The loading buffer is 150 m, because the route can bend away from the straight line between its waypoints. The route tool only takes the route once all waypoints are covered: route-snapper snaps to the nearest node however far away it is.
 - **The export** adds a `MultiPoint` (`role: route-tracer:waypoints`, with flags) and optionally a `MultiLineString` (`role: route-tracer:source-track`). Dropping that file into track mode opens the route as it was, with no matching.
@@ -139,6 +139,6 @@ Known limits:
 
 - **The re-snap clearance is a heuristic.** A user point placed far from the track can still produce detours, but the review list flags them.
 - **Change detection only covers the sections of the same waypoints.** A link opened straight on the export step is rebuilt without the comparison.
-- **"Looks right" decisions and the review cursor are not stored.**
+- **The review cursor (which place `N` jumps to next) is not stored.**
 - **Links without section lengths are routed again without a check.** This covers old v1 links and links saved before the route had two points. When the roads were only partly loaded, the URL is rewritten without a notice.
 - **Roads count as loaded once every waypoint is covered.** A route that leaves the 150 m band around its waypoints can still run over roads that are missing and take a different path.

@@ -60,10 +60,17 @@ test.describe('track mode', () => {
     await expect(page).toHaveURL(/route=/)
     await expect(page).toHaveURL(/trackId=/)
 
+    // The diagonal cut through the block is freehand, so there is a place to check.
+    await page.getByRole('button', { name: 'Looks right' }).first().click()
+    const checked = page.getByText(/^1 of \d+ checked$/)
+    await expect(checked).toBeVisible()
+    const checkedText = await checked.textContent()
+
     // Roads come back from the browser cache, the track from IndexedDB: no new requests.
     await page.reload()
     await expect(page.getByRole('heading', { name: 'Adjust the route' })).toBeVisible()
     await expect(page.getByText(pointsText ?? '')).toBeVisible()
+    await expect(page.getByText(checkedText ?? '')).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Check against your track' })).toBeVisible()
     await expect(page.getByRole('region', { name: 'Load the roads under this route' })).toBeHidden()
     expect(overpass.count).toBe(requestsAfterLoad)
