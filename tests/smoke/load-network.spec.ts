@@ -1,5 +1,5 @@
-import { expect, test } from '@playwright/test'
 import { mockOverpass } from '../helpers/mock-overpass'
+import { expect, test } from '../helpers/test'
 
 const center = { lat: 52.5, lng: 13.4 }
 
@@ -9,8 +9,7 @@ test.describe('loading the road network', () => {
     await page.goto(`/?step=tracing&map=16/${center.lat}/${center.lng}`)
 
     const prompt = page.getByRole('region', { name: 'No roads loaded here yet' })
-    // Shown once the map has loaded, which waits for the basemap tiles from the internet.
-    await expect(prompt).toBeVisible({ timeout: 15_000 })
+    await expect(prompt).toBeVisible()
     await expect(prompt).toContainText('community-run server')
     expect(overpass.count).toBe(0)
 

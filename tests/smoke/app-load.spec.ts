@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from '../helpers/test'
 
 test.describe('app shell', () => {
   test('loads the Route Tracer UI', async ({ page }) => {

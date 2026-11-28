@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
-import { expect, test } from '@playwright/test'
 import lzString from 'lz-string'
 import { mockOverpass } from '../helpers/mock-overpass'
+import { expect, test } from '../helpers/test'
 
 const center = { lat: 52.5, lng: 13.4 }
 

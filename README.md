@@ -77,7 +77,7 @@ Useful scripts:
 - `bun run check` — type-check, lint, format, tests
 - `bun run build` — production build to `dist/`
 - `bun run preview:pages` — preview the GitHub Pages bundle at `/route-tracer/`
-- `bun run e2e` — Playwright smoke tests (Overpass is mocked)
+- `bun run e2e` — Playwright smoke tests. They run offline: import `test` from `tests/helpers/test.ts`, which serves the basemap locally and fails a test on any other external request; mock Overpass with `tests/helpers/mock-overpass.ts`.
 
 E2E setup (once per machine): `bunx playwright install chromium`
 

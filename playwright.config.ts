@@ -15,7 +15,9 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  // Each worker runs MapLibre with software WebGL and the routing WASM; more than a few at once
+  // starve each other, and the map then takes longer to load than a test waits.
+  workers: process.env.CI ? 1 : 3,
   reporter: [['html'], ['list']],
   use: {
     baseURL,
